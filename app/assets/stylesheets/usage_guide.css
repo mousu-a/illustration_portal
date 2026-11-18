@@ -1,0 +1,65 @@
+.usage-guide{
+  max-width:1320px;
+  margin:64px auto 0;
+  padding:0 20px;
+}
+
+.usage-guide-heading{
+  margin:0 0 24px;
+}
+
+.usage-guide-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:20px;
+}
+
+.usage-guide-item{
+  padding:24px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+
+.usage-guide-number{
+  margin:0;
+  font-size:32px;
+  font-weight:900;
+  color:var(--accent);
+}
+
+.usage-guide-title{
+  margin:8px 0;
+}
+
+.usage-guide-description{
+  margin:0 0 16px;
+  color:var(--sub);
+}
+
+.usage-guide-image{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:16 / 9;
+  background:var(--card-2);
+  border:1px dashed var(--line);
+  border-radius:var(--radius-sm);
+  color:var(--sub);
+}
+
+.usage-guide-cta{
+  margin-top:48px;
+  text-align:center;
+}
+
+.usage-guide-cta__text{
+  margin:0 0 24px;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.usage-guide-cta__button{
+  font-size:19px;
+  padding:14px 32px;
+}

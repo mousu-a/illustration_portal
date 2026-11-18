@@ -1,0 +1,56 @@
+.welcome-hero{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:40px;
+  max-width:1320px;
+  margin:0 auto;
+  padding:48px 20px 0;
+}
+
+.welcome-hero__text{
+  flex:1 1 360px;
+  min-width:0;
+  line-height:1.9;
+}
+
+.welcome-hero__title{
+  margin:0 0 16px;
+  font-size:48px;
+  line-height:1.2;
+}
+
+.welcome-hero__text p{
+  margin:0 0 12px;
+}
+
+.welcome-hero__features{
+  margin:0 0 4px;
+  padding-left:1.5rem;
+  line-height:1.7;
+}
+
+.welcome-hero__media{
+  flex:1.6 1 480px;
+  min-width:0;
+}
+
+.welcome-hero__media .welcome-note{
+  margin:12px 0 0;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--sub);
+  text-align:center;
+}
+
+.welcome-hero__image{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  aspect-ratio:4 / 3;
+  background:var(--card-2);
+  border:1px dashed var(--line);
+  border-radius:var(--radius);
+  color:var(--sub);
+}

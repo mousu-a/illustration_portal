@@ -5,7 +5,45 @@ class WelcomeTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_select "button", "Googleでログイン"
+    assert_select "h1", "Welcome!!"
+  end
+
+  test "ヒーローに特徴を2項目のリストで表示する" do
+    get root_path
+
+    assert_select ".welcome-hero ul.welcome-hero__features li", 2
+    assert_select ".welcome-hero__features li", "参考になる資料のURLを(ブックマークとして)かんたんに保存してかんたんに検索。"
+    assert_select ".welcome-hero__features li", "保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です。"
+  end
+
+  test "ヒーローにリンクカードについての注意書きを表示する" do
+    get root_path
+
+    assert_select ".welcome-hero .welcome-note", /リンクカード/
+  end
+
+  test "リンクカードの注意書きはキャプチャ枠と同じまとまりの中で、キャプチャの下に表示する" do
+    get root_path
+
+    assert_select ".welcome-hero__media > .welcome-hero__image + .welcome-note"
+    assert_select ".welcome-hero__text .welcome-note", 0
+  end
+
+  test "使い方の紹介セクション（3つの手順）を表示する" do
+    get root_path
+
+    assert_select ".usage-guide h2", "使い方はとてもシンプル"
+    assert_select ".usage-guide .usage-guide-item", 3
+    assert_select ".usage-guide-title", "URLをコピペしてタグを入力"
+    assert_select ".usage-guide-title", "保存する"
+    assert_select ".usage-guide-title", "タグで参考資料を探す"
+  end
+
+  test "使い方セクションの中にGoogleログインボタンを1つだけ表示する" do
+    get root_path
+
+    assert_select "button", 1
+    assert_select ".usage-guide button", "Googleでログイン"
   end
 
   test "ログイン中の場合はブックマーク一覧へリダイレクトする" do

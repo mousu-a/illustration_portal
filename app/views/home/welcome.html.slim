@@ -1,8 +1,34 @@
 - set_meta_tags title: "資料のブックマークを簡単に保存、探せるWebサイト"
 - set_meta_tags description: "絵を描く人のための資料ブックマークサービス。イラストや写真のブックマークをタグで整理して保存し、描きたいときにすぐ取り出せます。"
+/ TODO: 実際の画面キャプチャを app/assets/images/ に置き、
+/       .welcome-hero__image と .usage-guide-image のプレースホルダーを image_tag に差し替える
 
 = render "layouts/header"
-main
-  h1 Illustration Portal
-  p イラストの参考資料をタグで整理してブックマークできるサービスです。
-  = button_to "Googleでログイン", "/auth/google_oauth2", method: :post, data: { turbo: false }
+main.welcome
+  section.welcome-hero
+    .welcome-hero__text
+      h1.welcome-hero__title Welcome!!
+      p えしぽは、絵を描くときに「あれどこにあったっけ？」と資料探しに時間を取られたくない人をサポートするツールです。
+      ul.welcome-hero__features
+        li 参考になる資料のURLを(ブックマークとして)かんたんに保存してかんたんに検索。
+        li 保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です。
+    .welcome-hero__media
+      .welcome-hero__image 実際の画面キャプチャ
+      p.welcome-note ※画像を表示する仕組みはリンクカードという機能で実現しており、データベースには URL（文字列）とタグのみ保存しています。
+
+  section.usage-guide
+    h2.usage-guide-heading 使い方はとてもシンプル
+    .usage-guide-list
+      - items = [ { title: "URLをコピペしてタグを入力", description: "以前保存した、関連するタグがサジェストされます" }, { title: "保存する", description: "保存した参考資料はカード形式で並びます" }, { title: "タグで参考資料を探す", description: "タグをクリックして該当する資料だけに絞り込み" } ]
+      - items.each.with_index(1) do |item, number|
+        .usage-guide-item
+          p.usage-guide-number = number
+          h3.usage-guide-title = item[:title]
+          p.usage-guide-description = item[:description]
+          .usage-guide-image キャプチャ準備中
+    .usage-guide-cta
+      p.usage-guide-cta__text
+        | すべて無料で使えます。
+        br
+        | 気になった方はこちらのGoogleログインからどうぞ！
+      = button_to "Googleでログイン", "/auth/google_oauth2", method: :post, class: "btn usage-guide-cta__button", data: { turbo: false }

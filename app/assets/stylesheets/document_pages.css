@@ -81,10 +81,12 @@ body:has(.sidebar) .site-footer-nav{
 
 .site-footer-heading{
   margin:0;
-  color:var(--sub);
+  align-self:stretch;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+  color:color-mix(in srgb, var(--sub) 70%, transparent);
   font-size:14px;
   font-weight:600;
-  opacity:.7;
 }
 
 .site-footer-link{
