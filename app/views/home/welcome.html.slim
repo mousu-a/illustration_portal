@@ -1,19 +1,24 @@
 - set_meta_tags title: "資料のブックマークを簡単に保存、探せるWebサイト"
 - set_meta_tags description: "絵を描く人のための資料ブックマークサービス。イラストや写真のブックマークをタグで整理して保存し、描きたいときにすぐ取り出せます。"
+- content_for :head do
+  link rel="preconnect" href="https://fonts.googleapis.com"
+  link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=true
+  link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap"
 = render "layouts/header"
 main.welcome data-controller="image-zoom"
   section.welcome-hero
-    .welcome-hero__text
-      h1.welcome-hero__title Welcome!!
-      p えしぽは、絵を描くときに「あれどこにあったっけ？」と資料探しに時間を取られたくない人をサポートするツールです。
-      ul.welcome-hero__features
-        li 参考になる資料のURLを(ブックマークとして)かんたんに保存してかんたんに検索。
-        li 保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です。
-    .welcome-hero__media
-      .welcome-hero__image
-        button.image-zoom-button type="button" aria-label="画像を拡大する" data-action="image-zoom#open"
-          = image_tag "welcome_bookmark_list.png", alt: "えしぽの画面。登録フォームと、保存したブックマークがカードで並んでいる"
-      p.welcome-note ※画像を表示する仕組みはリンクカードという機能で実現しており、データベースには URL（文字列）とタグのみ保存しています。
+    h1.welcome-hero__title Welcome!
+    .welcome-hero__row
+      .welcome-hero__text
+        p えしぽ(当サイト)は、絵を描くときに「あの資料ってどこに保存してあったっけ？」と資料探しに時間を取られたくない人をサポートするツールです。
+        ul.welcome-hero__features
+          li 参考になる資料のURLを(ブックマークとして)かんたん保存、かんたん検索
+          li 保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です
+      .welcome-hero__media
+        .welcome-hero__image
+          button.image-zoom-button type="button" aria-label="画像を拡大する" data-action="image-zoom#open"
+            = image_tag "welcome_bookmark_list.png", alt: "えしぽの画面。登録フォームと、保存したブックマークがカードで並んでいる"
+        p.welcome-note ※画像を表示する仕組みはリンクカードという機能で実現しており、データベースには URL（文字列）とタグのみ保存しています。
 
   section.usage-guide
     h2.usage-guide-heading 使い方はとてもシンプル

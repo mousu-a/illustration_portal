@@ -1,11 +1,14 @@
 .welcome-hero{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:40px;
   max-width:1320px;
   margin:0 auto;
   padding:48px 20px 0;
+}
+
+.welcome-hero__row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:40px;
 }
 
 .welcome-hero__text{
@@ -15,7 +18,9 @@
 }
 
 .welcome-hero__title{
-  margin:0 0 16px;
+  font-family:"Fredoka", var(--font);
+  font-weight:600;
+  margin:0 0 20px;
   font-size:48px;
   line-height:1.2;
 }

@@ -5,15 +5,27 @@ class WelcomeTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_select "h1", "Welcome!!"
+    assert_select "h1", "Welcome!"
+  end
+
+  test "見出しは横並び(説明と画像)より前に置く" do
+    get root_path
+
+    assert_select ".welcome-hero > h1.welcome-hero__title + .welcome-hero__row"
+  end
+
+  test "見出しの字体(Fredoka)をGoogle Fontsから読み込む" do
+    get root_path
+
+    assert_select "head link[rel=stylesheet][href*='fonts.googleapis.com'][href*='Fredoka']", 1
   end
 
   test "ヒーローに特徴を2項目のリストで表示する" do
     get root_path
 
     assert_select ".welcome-hero ul.welcome-hero__features li", 2
-    assert_select ".welcome-hero__features li", "参考になる資料のURLを(ブックマークとして)かんたんに保存してかんたんに検索。"
-    assert_select ".welcome-hero__features li", "保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です。"
+    assert_select ".welcome-hero__features li", "参考になる資料のURLを(ブックマークとして)かんたん保存、かんたん検索"
+    assert_select ".welcome-hero__features li", "保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です"
   end
 
   test "ヒーローにリンクカードについての注意書きを表示する" do
