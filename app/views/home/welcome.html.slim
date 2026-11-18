@@ -1,10 +1,7 @@
 - set_meta_tags title: "資料のブックマークを簡単に保存、探せるWebサイト"
 - set_meta_tags description: "絵を描く人のための資料ブックマークサービス。イラストや写真のブックマークをタグで整理して保存し、描きたいときにすぐ取り出せます。"
-/ TODO: 実際の画面キャプチャを app/assets/images/ に置き、
-/       .welcome-hero__image と .usage-guide-image のプレースホルダーを image_tag に差し替える
-
 = render "layouts/header"
-main.welcome
+main.welcome data-controller="image-zoom"
   section.welcome-hero
     .welcome-hero__text
       h1.welcome-hero__title Welcome!!
@@ -13,22 +10,29 @@ main.welcome
         li 参考になる資料のURLを(ブックマークとして)かんたんに保存してかんたんに検索。
         li 保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です。
     .welcome-hero__media
-      .welcome-hero__image 実際の画面キャプチャ
+      .welcome-hero__image
+        button.image-zoom-button type="button" aria-label="画像を拡大する" data-action="image-zoom#open"
+          = image_tag "welcome_bookmark_list.png", alt: "えしぽの画面。登録フォームと、保存したブックマークがカードで並んでいる"
       p.welcome-note ※画像を表示する仕組みはリンクカードという機能で実現しており、データベースには URL（文字列）とタグのみ保存しています。
 
   section.usage-guide
     h2.usage-guide-heading 使い方はとてもシンプル
     .usage-guide-list
-      - items = [ { title: "URLをコピペしてタグを入力", description: "以前保存した、関連するタグがサジェストされます" }, { title: "保存する", description: "保存した参考資料はカード形式で並びます" }, { title: "タグで参考資料を探す", description: "タグをクリックして該当する資料だけに絞り込み" } ]
+      - items = [ { title: "URLをコピペしてタグを入力", description: "以前保存した関連するタグがサジェストされます", image: "welcome_register_form.png", alt: "URLとタグを入力するフォーム。タグのサジェストが表示されている" }, { title: "保存する", description: "保存した参考資料はカード形式で並びます", image: "welcome_cards_only.png", alt: "保存したブックマークがカード形式で並んでいる" }, { title: "タグで参考資料を探す", description: "タグをクリックして該当する資料だけに絞り込み", image: "welcome_step_filter.png", alt: "タグで絞り込み中の画面。該当するカードだけが表示されている" } ]
       - items.each.with_index(1) do |item, number|
         .usage-guide-item
           p.usage-guide-number = number
           h3.usage-guide-title = item[:title]
           p.usage-guide-description = item[:description]
-          .usage-guide-image キャプチャ準備中
+          .usage-guide-image
+            button.image-zoom-button type="button" aria-label="画像を拡大する" data-action="image-zoom#open"
+              = image_tag item[:image], alt: item[:alt]
     .usage-guide-cta
       p.usage-guide-cta__text
         | すべて無料で使えます。
         br
         | 気になった方はこちらのGoogleログインからどうぞ！
       = button_to "Googleでログイン", "/auth/google_oauth2", method: :post, class: "btn usage-guide-cta__button", data: { turbo: false }
+
+  dialog.image-zoom-dialog data-image-zoom-target="dialog" data-action="click->image-zoom#close"
+    img.image-zoom-dialog__image data-image-zoom-target="image" alt=""

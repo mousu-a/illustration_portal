@@ -38,14 +38,14 @@
 }
 
 .usage-guide-image{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  aspect-ratio:16 / 9;
-  background:var(--card-2);
-  border:1px dashed var(--line);
+  overflow:hidden;
+  border:1px solid var(--line);
   border-radius:var(--radius-sm);
-  color:var(--sub);
+}
+.usage-guide-image img{
+  display:block;
+  width:100%;
+  height:auto;
 }
 
 .usage-guide-cta{

@@ -42,8 +42,16 @@ class WelcomeTest < ActionDispatch::IntegrationTest
   test "使い方セクションの中にGoogleログインボタンを1つだけ表示する" do
     get root_path
 
-    assert_select "button", 1
-    assert_select ".usage-guide button", "Googleでログイン"
+    assert_select ".usage-guide-cta button", 1
+    assert_select ".usage-guide-cta button", "Googleでログイン"
+  end
+
+  test "ヒーローと使い方の画像を拡大できるボタンで表示する" do
+    get root_path
+
+    assert_select ".welcome-hero__image button.image-zoom-button img", 1
+    assert_select ".usage-guide-image button.image-zoom-button img", 3
+    assert_select "dialog.image-zoom-dialog", 1
   end
 
   test "ログイン中の場合はブックマーク一覧へリダイレクトする" do
