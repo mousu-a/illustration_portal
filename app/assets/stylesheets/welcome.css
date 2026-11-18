@@ -1,0 +1,93 @@
+.welcome-hero{
+  max-width:1320px;
+  margin:0 auto;
+  padding:48px 20px 0;
+}
+
+.welcome-hero__row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:40px;
+}
+
+.welcome-hero__text{
+  flex:1 1 360px;
+  min-width:0;
+  line-height:1.9;
+}
+
+.welcome-hero__title{
+  font-family:"Fredoka", var(--font);
+  font-weight:600;
+  margin:0 0 20px;
+  font-size:48px;
+  line-height:1.2;
+}
+
+.welcome-hero__text p{
+  margin:0 0 12px;
+}
+
+.welcome-hero__features{
+  margin:0 0 4px;
+  padding-left:1.5rem;
+  line-height:1.7;
+}
+
+.welcome-hero__media{
+  flex:1.6 1 480px;
+  min-width:0;
+}
+
+.welcome-hero__media .welcome-note{
+  margin:12px 0 0;
+  font-size:13px;
+  line-height:1.7;
+  color:var(--sub);
+  text-align:center;
+}
+
+.welcome-hero__image{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.welcome-hero__image img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.image-zoom-button{
+  display:block;
+  width:100%;
+  padding:0;
+  background:none;
+  border:0;
+  cursor:zoom-in;
+}
+.image-zoom-button img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.image-zoom-dialog{
+  max-width:95vw;
+  max-height:95vh;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.image-zoom-dialog::backdrop{
+  background:rgba(0, 0, 0, .7);
+}
+.image-zoom-dialog__image{
+  display:block;
+  max-width:95vw;
+  max-height:95vh;
+  border-radius:var(--radius-sm);
+  cursor:zoom-out;
+}
