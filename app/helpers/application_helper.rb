@@ -11,8 +11,7 @@ module ApplicationHelper
         type: "website",
         site_name: "絵師ぽ！",
         description: :description,
-        # TODO  ロゴ、ドメインを用意次第変更
-        image: image_url("/icon.png"),
+        image: image_url("/ogp.png"),
         url: request.original_url,
         locale: "ja_JP"
       },
