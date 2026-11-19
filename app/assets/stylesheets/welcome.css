@@ -91,3 +91,12 @@
   border-radius:var(--radius-sm);
   cursor:zoom-out;
 }
+
+/* ウェルカムページではfooterの幅をコンテンツ（.welcome-hero / .usage-guide）に合わせる */
+body:has(.welcome) .site-footer{
+  padding:0 20px;
+}
+
+body:has(.welcome) .site-footer-nav{
+  max-width:1320px;
+}
