@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" && export PATH=\"$(mise bin-paths 2>/dev/null | paste -sd: -):$PATH\" && { if [ -x bin/rails ]; then out=$(bin/rails test 2>&1) || { echo \"テストが失敗したためコミットを中止しました\" >&2; echo \"$out\" | tail -40 >&2; exit 2; }; fi; if [ -x bin/lint ]; then out=$(bin/lint 2>&1) || { echo \"リント(bin/lint)が失敗したためコミットを中止しました\" >&2; echo \"$out\" | tail -40 >&2; exit 2; }; fi; }",
+            "timeout": 300,
+            "statusMessage": "コミット前にテストとリントを実行中..."
+          }
+        ]
+      }
+    ]
+  }
+}
