@@ -20,12 +20,13 @@ class WelcomeTest < ActionDispatch::IntegrationTest
     assert_select "head link[rel=stylesheet][href*='fonts.googleapis.com'][href*='Fredoka']", 1
   end
 
-  test "ヒーローに特徴を2項目のリストで表示する" do
+  test "ヒーローに特徴を3項目のリストで表示する" do
     get root_path
 
-    assert_select ".welcome-hero ul.welcome-hero__features li", 2
+    assert_select ".welcome-hero ul.welcome-hero__features li", 3
+    assert_select ".welcome-hero__features li", "自分のブックマークは他のユーザーには表示されず、プライバシーの問題はありません"
     assert_select ".welcome-hero__features li", "参考になる資料のURLを(ブックマークとして)かんたん保存、かんたん検索"
-    assert_select ".welcome-hero__features li", "保存したブックマークはカード形式で表示され、目的の資料を見つけやすいのが特徴です"
+    assert_select ".welcome-hero__features li", "保存したブックマークはカード形式で表示され、目的の資料を見つけやすく"
   end
 
   test "ヒーローにリンクカードについての注意書きを表示する" do
