@@ -262,7 +262,8 @@ class ReferenceArchivesTest < ApplicationSystemTestCase
     assert_no_selector ".sidebar"
 
     click_on "メニューを開く"
-    assert_selector ".sidebar"
+    # スライド中に閉じるボタンを押すとクリックが外れるので、開ききるまで待つ
+    assert_selector(".sidebar") { |sidebar| sidebar.rect.x.zero? }
 
     click_on "メニューを閉じる"
     assert_no_selector ".sidebar"
