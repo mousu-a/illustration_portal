@@ -17,7 +17,6 @@ class OmniAuthUserResolver
 
   def profile_attributes
     {
-      email: @auth.info.email,
       name: @auth.info.name.presence || I18n.t("users.guest"),
       avatar_url: @auth.info.image
     }
