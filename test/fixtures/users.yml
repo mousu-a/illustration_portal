@@ -1,21 +1,18 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 yamada:
-  email: yamada@example.com
   provider: google_oauth2
   uid: uid-yamada
   name: Yamada Taro
   avatar_url: https://example.com/yamada.png
 
 sato:
-  email: sato@example.com
   provider: google_oauth2
   uid: uid-sato
   name: Sato Hanako
   avatar_url: https://example.com/sato.png
 
 tanaka:
-  email: tanaka@example.com
   provider: google_oauth2
   uid: uid-tanaka
   name: Tanaka Jiro
