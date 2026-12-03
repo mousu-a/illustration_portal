@@ -1,4 +1,5 @@
 require "test_helper"
+require "system_support/clear_storage_without_wildcard_origin"
 
 Capybara.enable_aria_label = true
 
