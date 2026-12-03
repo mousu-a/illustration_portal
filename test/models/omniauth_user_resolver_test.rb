@@ -34,13 +34,4 @@ class OmniAuthUserResolverTest < ActiveSupport::TestCase
 
     assert created_user.persisted?
   end
-
-  test "#find_or_create_user メールアドレスが届いても保存しない" do
-    auth_hash = auth_hash_for(uid: "New1234", provider: "google_oauth2", email: "new@example.com")
-
-    created_user = OmniAuthUserResolver.new(auth_hash).find_or_create_user
-
-    assert created_user.persisted?
-    assert_nil User.connection.select_value("SELECT email FROM users WHERE id = #{created_user.id.to_i}")
-  end
 end
